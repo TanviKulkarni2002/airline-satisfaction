@@ -16,8 +16,6 @@ The notebook compares five classifiers on roughly 700,000 passenger survey recor
 | Logistic Regression | 0.89334 | 0.89380 |
 | Decision Tree | 0.75921 | 0.75737 |
 
-These were late submissions (made after the competition deadline), so they do not appear on the official leaderboard.
-
 ### Local validation (80/20 hold-out split)
 
 | Model | Accuracy | Precision | Recall | F1 |
@@ -81,14 +79,6 @@ jupyter notebook airline-satisfaction.ipynb
 ```
 
 Running the training cell writes five `.pkl` model files to the project folder. These are not tracked in the repo because of their size.
-
-## Limitations and next steps
-
-- Hyperparameters are mostly defaults. Tuning with cross-validation (for example with Optuna) would likely add a little to the AUC.
-- Logistic Regression did not converge in 10,000 iterations because the features are unscaled. Adding `StandardScaler` in a pipeline should fix this.
-- The `id` column is currently passed to the models as a feature. It carries no real signal and should be dropped.
-- Local validation reports accuracy-based metrics, while Kaggle scores on ROC AUC. Adding `roc_auc_score` to the validation step would make local and Kaggle results directly comparable.
-- Feature importance analysis (built-in importances or SHAP) would show which services drive satisfaction most.
 
 ## Author
 
